@@ -7,8 +7,8 @@ export const company = {
   subTagline: 'Your Strategic HR Partner for End-to-End Workforce Solutions across India',
   llp: 'ACP-4314',
   gst: '29AFQFS6473J1Z0',
-  website: 'www.smnphoenixtalent.com',
-  email: 'connect@smnphoenixtalent.com',
+  website: 'www.smnpheonixtalent.com',
+  email: 'connect@smnpheonixtalent.com',
   phones: ['+91 94825 77702', '+91 97400 77707'],
   offices: [
     {
@@ -182,7 +182,7 @@ export const guide = {
     {
       id: 'start',
       q: 'How do we get started?',
-      a: "Easy — write to connect@smnphoenixtalent.com or call +91 94825 77702 / +91 97400 77707. Tell us your roles, volumes and timelines, and we'll take it from understanding to deployment. Let's build your team, together!",
+      a: "Easy — write to connect@smnpheonixtalent.com or call +91 94825 77702 / +91 97400 77707. Tell us your roles, volumes and timelines, and we'll take it from understanding to deployment. Let's build your team, together!",
     },
   ],
 }
