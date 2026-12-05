@@ -47,7 +47,7 @@ export function Lines({ as = 'h2', lines, className = '', delay = 0, stagger = 0
 /** Counts up to `to` the first time it is seen; renders two digits ("05"). */
 export function Counter({ to, duration = 1.4 }) {
   const ref = useRef(null)
-  const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const seen = useInView(ref, { once: true })
   const [value, setValue] = useState(0)
   useEffect(() => {
     if (!seen) return
