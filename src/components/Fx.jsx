@@ -1,45 +1,95 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { EASE } from '../lib/motion.js'
 
-/** FadeIn — whileInView wrapper (spec: once, margin 50px, ease [0.25,0.1,0.25,1]) */
-export function FadeIn({ as = 'div', delay = 0, duration = 0.7, x = 0, y = 30, className = '', style, children }) {
+/** Fade-and-rise when the element scrolls into view (once). */
+export function Reveal({ as = 'div', delay = 0, y = 28, className = '', children, ...rest }) {
   const M = motion[as] || motion.div
   return (
     <M
       className={className}
-      style={style}
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '50px', amount: 0 }}
-      transition={{ delay, duration, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
+      {...rest}
     >
       {children}
     </M>
   )
 }
 
-/** Magnet — mouse-following magnetic hover (activates within `padding` of the element) */
-export function Magnet({ padding = 150, strength = 3, className = '', children }) {
+/** Masked line-by-line heading reveal. Each entry in `lines` is one visual line. */
+export function Lines({ as = 'h2', lines, className = '', delay = 0, stagger = 0.09, onMount = false, ...rest }) {
+  const M = motion[as] || motion.h2
+  const trigger = onMount
+    ? { initial: 'hide', animate: 'show' }
+    : { initial: 'hide', whileInView: 'show', viewport: { once: true, margin: '0px 0px -10% 0px' } }
+  return (
+    <M className={`lines ${className}`} {...trigger} {...rest}>
+      {lines.map((line, i) => (
+        <span className="ln" key={i}>
+          <motion.span
+            className="ln-in"
+            variants={{
+              hide: { y: '110%' },
+              show: { y: '0%', transition: { duration: 1.05, ease: EASE, delay: delay + i * stagger } },
+            }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </M>
+  )
+}
+
+/** Counts up to `to` the first time it is seen; renders two digits ("05"). */
+export function Counter({ to, duration = 1.4 }) {
+  const ref = useRef(null)
+  const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (!seen) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(to)
+      return
+    }
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / (duration * 1000))
+      setValue(Math.round((1 - (1 - p) ** 3) * to))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [seen, to, duration])
+  return (
+    <span ref={ref} aria-label={String(to)}>
+      {String(value).padStart(2, '0')}
+    </span>
+  )
+}
+
+/** Magnetic hover for primary CTAs (fine pointers only). */
+export function Magnet({ padding = 90, strength = 4, children }) {
   const ref = useRef(null)
   useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return
     const el = ref.current
     let active = false
     const onMove = (e) => {
       const r = el.getBoundingClientRect()
-      const cx = r.left + r.width / 2
-      const cy = r.top + r.height / 2
       const inside =
         e.clientX > r.left - padding && e.clientX < r.right + padding && e.clientY > r.top - padding && e.clientY < r.bottom + padding
       if (inside) {
-        if (!active) {
-          active = true
-          el.style.transition = 'transform 0.3s ease-out'
-        }
-        el.style.transform = `translate3d(${(e.clientX - cx) / strength}px, ${(e.clientY - cy) / strength}px, 0)`
+        active = true
+        el.style.transition = 'transform .3s ease-out'
+        el.style.transform = `translate3d(${(e.clientX - (r.left + r.width / 2)) / strength}px, ${(e.clientY - (r.top + r.height / 2)) / strength}px, 0)`
       } else if (active) {
         active = false
-        el.style.transition = 'transform 0.6s ease-in-out'
+        el.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)'
         el.style.transform = 'translate3d(0,0,0)'
       }
     }
@@ -47,82 +97,41 @@ export function Magnet({ padding = 150, strength = 3, className = '', children }
     return () => window.removeEventListener('mousemove', onMove)
   }, [padding, strength])
   return (
-    <div ref={ref} className={className} style={{ willChange: 'transform' }}>
+    <span ref={ref} className="magnet">
       {children}
-    </div>
+    </span>
   )
 }
 
-/** Gradient pill CTA (SMN teal remix of the spec's contact button) */
-export function ContactButton({ label = 'Contact Us', href = '#contact' }) {
-  return (
-    <a className="btn-grad" href={href}>
-      {label}
-    </a>
-  )
-}
-
-/** Ghost pill button */
-export function GhostButton({ label, href = '#contact' }) {
-  return (
-    <a className="btn-ghost" href={href}>
-      {label}
-    </a>
-  )
-}
-
-/** CharHeading — character-by-character entrance (30ms stagger, 500ms per char). `em` words render in Instrument Serif italic. */
-export function CharHeading({ lines, className = '', charDelay = 30, startDelay = 200 }) {
-  const [go, setGo] = useState(false)
-  useEffect(() => {
-    const t = setTimeout(() => setGo(true), startDelay)
-    return () => clearTimeout(t)
-  }, [startDelay])
-  let count = 0
-  return (
-    <h1 className={className}>
-      {lines.map((line, li) => (
-        <span className="ch-line" key={li}>
-          {[...line.text].map((c, ci) => {
-            const d = count * charDelay
-            count += 1
-            return (
-              <span
-                key={ci}
-                className={`ch ${line.serif ? 'serif-it' : ''} ${go ? 'on' : ''}`}
-                style={{ transitionDelay: `${d}ms` }}
-              >
-                {c === ' ' ? ' ' : c}
-              </span>
-            )
-          })}
-        </span>
-      ))}
-    </h1>
-  )
-}
-
-function Char({ c, i, n, progress }) {
+function Word({ word, i, n, progress }) {
   const start = i / n
-  const end = Math.min(1, start + 1 / n + 0.08)
-  const opacity = useTransform(progress, [start, end], [0.2, 1])
+  const opacity = useTransform(progress, [start, Math.min(1, start + 2.5 / n)], [0.16, 1])
   return (
-    <motion.span style={{ opacity }} className="an-char">
-      {c}
+    <motion.span style={{ opacity }} className="sw">
+      {word}{' '}
     </motion.span>
   )
 }
 
-/** AnimatedText — character-by-character scroll reveal (spec offsets) */
-export function AnimatedText({ text, className = '' }) {
+/** Paragraph whose words ink in as you scroll past it. */
+export function ScrollText({ text, className = '' }) {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.2'] })
-  const chars = [...text]
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
+  const words = text.split(' ')
   return (
-    <p ref={ref} className={className} aria-label={text}>
-      {chars.map((c, i) => (
-        <Char key={i} c={c} i={i} n={chars.length} progress={scrollYProgress} />
-      ))}
+    <p ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => (
+          <Word key={i} word={w} i={i} n={words.length} progress={scrollYProgress} />
+        ))}
+      </span>
     </p>
   )
+}
+
+/** 2px ember reading-progress line pinned to the top edge. */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  return <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
 }

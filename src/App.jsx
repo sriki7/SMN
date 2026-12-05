@@ -1,14 +1,41 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
-import { CursorGlow, ScrollProgress } from './components/Ambient.jsx'
-import { HeroSection, MarqueeSection, AboutSection, ServicesSection, VerticalsSection, AshaSection, ContactSection } from './components/Site.jsx'
+import { MotionConfig } from 'framer-motion'
+import logoWhite from './assets/logo-mark-white.png'
+import { setLenis } from './lib/smooth.js'
+import { ScrollProgress } from './components/Fx.jsx'
+import Header from './components/Header.jsx'
+import Footer from './components/Footer.jsx'
+import Ticker from './components/Ticker.jsx'
+import Hero from './sections/Hero.jsx'
+import About from './sections/About.jsx'
+import Services from './sections/Services.jsx'
+import Industries from './sections/Industries.jsx'
+import Verticals from './sections/Verticals.jsx'
+import Capabilities from './sections/Capabilities.jsx'
+import Process from './sections/Process.jsx'
+import Asha from './sections/Asha.jsx'
+import Contact from './sections/Contact.jsx'
+
+const TICKER = [
+  'Permanent Staffing',
+  'Contract Staffing',
+  'Outsourcing',
+  'HR Consulting',
+  'Training & Development',
+  'Payroll & Compliance',
+  'Executive Search',
+  'Campus Recruitment',
+  'Background Verification',
+]
 
 export default function App() {
-  /* buttery inertial scrolling + smooth anchor navigation */
+  /* inertial smooth scrolling + smooth in-page anchors */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1.05 })
-    let raf
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 })
+    setLenis(lenis)
+    let raf = 0
     const loop = (t) => {
       lenis.raf(t)
       raf = requestAnimationFrame(loop)
@@ -18,30 +45,40 @@ export default function App() {
     const onClick = (e) => {
       const a = e.target.closest('a[href^="#"]')
       if (!a) return
-      const el = document.querySelector(a.getAttribute('href'))
-      if (!el) return
+      const target = document.querySelector(a.getAttribute('href'))
+      if (!target) return
       e.preventDefault()
-      lenis.scrollTo(el, { offset: 0, duration: 1.3 })
+      lenis.scrollTo(target, { offset: 0, duration: 1.3, force: true })
     }
     document.addEventListener('click', onClick)
     return () => {
       cancelAnimationFrame(raf)
       document.removeEventListener('click', onClick)
       lenis.destroy()
+      setLenis(null)
     }
   }, [])
 
   return (
-    <main className="site2">
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <ScrollProgress />
-      <CursorGlow />
-      <HeroSection />
-      <MarqueeSection />
-      <AboutSection />
-      <ServicesSection />
-      <VerticalsSection />
-      <AshaSection />
-      <ContactSection />
-    </main>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Ticker items={TICKER} mark={logoWhite} />
+        <About />
+        <Services />
+        <Industries />
+        <Verticals />
+        <Capabilities />
+        <Process />
+        <Asha />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
   )
 }

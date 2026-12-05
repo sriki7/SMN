@@ -1,4 +1,11 @@
 const paths = {
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  chart: (
+    <>
+      <path d="M3 3v18h18" />
+      <path d="m7 15 4-4 3 3 5-6" />
+    </>
+  ),
   users: (
     <>
       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -133,7 +140,7 @@ const paths = {
 /** Inline stroke icon set (Feather-style) used across the site. */
 export default function Icon({ name, strokeWidth = 2 }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" strokeWidth={strokeWidth} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {paths[name]}
     </svg>
   )
