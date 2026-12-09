@@ -68,10 +68,10 @@ export default function Contact() {
                   allowFullScreen
                 />
               </div>
-              <em>{o.city}</em>
+              <em>{o.tag ? `${o.tag} · ${o.city}` : o.city}</em>
               <h3>{o.name}</h3>
               <p>{o.address}</p>
-              <a className="link-arrow" href={mapsLink(o.mapsQuery)} target="_blank" rel="noreferrer">
+              <a className="link-arrow" href={o.mapsUrl ?? mapsLink(o.mapsQuery)} target="_blank" rel="noreferrer">
                 <span>Open in Google Maps</span> <Icon name="arrow" />
               </a>
             </Reveal>

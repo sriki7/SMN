@@ -22,8 +22,8 @@ export default function Footer() {
         <div className="foot-grid">
           <div className="foot-brand">
             <img src={logo} alt="SMN Pheonix Talent Sourcing LLP logo" width="84" height="84" />
-            <b>SMN Pheonix</b>
-            <span>Talent Sourcing LLP</span>
+            <b>SMN Pheonix Talent</b>
+            <span>Sourcing LLP</span>
             <Socials />
           </div>
           <div>

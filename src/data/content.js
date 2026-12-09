@@ -12,12 +12,13 @@ export const company = {
   phones: ['+91 94825 77702', '+91 97400 77707'],
   offices: [
     {
-      key: 'branch',
-      name: 'Branch Office',
-      city: 'Kalaburagi',
-      address:
-        'Shop No. 7, 1st Floor, “Nazma Tower”, beside P&T Tank, opposite HDFC Bank, Old Jewargi Road, Kalaburagi, Karnataka – 585 102',
-      mapsQuery: 'Nazma Tower, Old Jewargi Road, Kalaburagi, Karnataka 585102',
+      key: 'registered',
+      name: 'Registered Office',
+      tag: 'Head Office',
+      city: 'Afzalpur, Kalaburagi',
+      address: '# 1/37, Havalaga, Afzalpur, Kalaburagi, Karnataka – 585 301',
+      mapsQuery: '17.112694,76.380737', // exact pin supplied by the company
+      mapsUrl: 'https://maps.google.com/?q=17.112694,76.380737',
     },
     {
       key: 'corporate',

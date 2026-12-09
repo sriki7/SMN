@@ -1,5 +1,6 @@
-/* ═══════════════ SMN PHEONIX — "Sky, Navy & Gold" editorial system ═══════════════
+/* ═══════════════ SMN PHEONIX — "Sky, Navy & Gold" design system ═══════════════
    Light blue page, navy ink and gold taken from the company logo, one copper accent.
+   One typeface everywhere (Instrument Sans): hierarchy comes from size and weight only.
    Flat colour only: no gradients, no glow, no glass. */
 
 :root {
@@ -22,7 +23,6 @@
   --line: rgba(7, 27, 63, 0.16);
   --line-dark: rgba(238, 246, 253, 0.18);
 
-  --serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wrap: 1320px;
@@ -181,21 +181,19 @@ body::after {
   background: var(--saffron);
 }
 .h2 {
-  font-family: var(--serif);
-  font-weight: 420;
+  font-weight: 600;
   font-size: clamp(38px, 5.4vw, 82px);
-  line-height: 1.1;
-  letter-spacing: -0.026em;
-  font-optical-sizing: auto;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 .about .h2 {
-  font-size: clamp(34px, 4.6vw, 58px);
+  font-size: clamp(32px, 4.2vw, 54px);
 }
 .capabilities .h2 {
-  font-size: clamp(36px, 5.4vw, 70px);
+  font-size: clamp(34px, 5.1vw, 65px);
 }
 .sec-head-split .h2 {
-  font-size: clamp(36px, 5.4vw, 74px);
+  font-size: clamp(36px, 5.4vw, 70px);
 }
 .h2-xl {
   font-size: clamp(44px, 7.6vw, 124px);
@@ -203,8 +201,7 @@ body::after {
 }
 .h2 em,
 .hero-title em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
   color: var(--ember);
 }
 .sec-navy .h2 em {
@@ -387,19 +384,20 @@ body::after {
 }
 .brand b {
   display: block;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 20px;
+  font-weight: 700;
+  font-size: 19px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 .brand small {
   display: block;
-  margin-top: 5px;
-  font-size: 10.5px;
+  margin-top: 6px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--mute);
 }
 .hdr.menu-on .brand small {
@@ -474,14 +472,34 @@ body::after {
     display: flex;
   }
 }
-@media (max-width: 440px) {
+@media (max-width: 560px) {
   .hdr-cta .btn {
     display: none;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 440px) {
+  .brand {
+    gap: 10px;
+  }
+  .brand img {
+    width: 46px;
+    height: 46px;
+  }
+  .brand b {
+    font-size: 16.5px;
+  }
   .brand small {
-    display: none;
+    margin-top: 5px;
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 350px) {
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+  .brand b {
+    font-size: 15px;
   }
 }
 
@@ -520,15 +538,15 @@ body::after {
   align-items: baseline;
   gap: 16px;
   padding: 6px 0;
-  font-family: var(--serif);
   font-size: clamp(38px, 10vw, 60px);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   opacity: 0;
   transform: translateY(26px);
   transition:
     opacity 0.5s var(--ease),
     transform 0.7s var(--ease);
+  font-weight: 600;
 }
 .menu nav a span {
   font-family: var(--sans);
@@ -576,12 +594,11 @@ body::after {
   gap: clamp(20px, 2.4vw, 30px);
 }
 .hero-title {
-  font-family: var(--serif);
-  font-weight: 420;
-  font-size: clamp(44px, 6.5vw, 100px);
-  font-size: clamp(44px, min(6.5vw, 9.2svh), 100px);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-size: clamp(44px, min(6.5vw, 9.2svh), 96px);
+  line-height: 1.04;
+  letter-spacing: -0.034em;
 }
 .hero-lede {
   max-width: 520px;
@@ -725,12 +742,12 @@ body::after {
   border-left: 1px solid var(--line);
 }
 .fact dd {
-  font-family: var(--serif);
   font-size: clamp(36px, 3.6vw, 56px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--ember);
   font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
 }
 .fact dt {
   max-width: 10ch;
@@ -813,11 +830,9 @@ body::after {
   align-items: center;
   gap: 30px;
   padding-right: 30px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(22px, 2.4vw, 34px);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .ticker li img {
@@ -940,6 +955,11 @@ body::after {
   bottom: 0;
   width: 46%;
 }
+@media (max-width: 560px) {
+  .about-inset-wrap {
+    right: 0;
+  }
+}
 .about-inset {
   aspect-ratio: 0.8;
   border-radius: 999px 999px 0 0;
@@ -951,11 +971,10 @@ body::after {
   padding-top: 8px;
 }
 .about-big {
-  font-family: var(--serif);
   font-size: clamp(23px, 2.4vw, 34px);
-  font-weight: 400;
-  line-height: 1.34;
-  letter-spacing: -0.015em;
+  font-weight: 450;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
 }
 .about-actions {
   display: flex;
@@ -970,9 +989,10 @@ body::after {
   border-top: 1px solid var(--line);
 }
 .leaders dt {
-  font-family: var(--serif);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .leaders dd {
   margin-top: 4px;
@@ -1060,17 +1080,16 @@ body::after {
   border-bottom: 1px solid var(--line);
 }
 .svc-num {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 24px;
+  font-size: 20px;
   color: var(--ember);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .svc-item h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(30px, 3.3vw, 50px);
   line-height: 1.1;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.028em;
 }
 .svc-item p {
   max-width: 520px;
@@ -1170,11 +1189,10 @@ body::after {
   height: 18px;
 }
 .tile h3 {
-  font-family: var(--serif);
-  font-weight: 450;
-  font-size: 22px;
+  font-weight: 600;
+  font-size: 20px;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 .tile p {
   font-size: 13.5px;
@@ -1225,10 +1243,10 @@ body::after {
   color: var(--on-dark-2);
 }
 .vcell h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(24px, 2.2vw, 32px);
   line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 .vcell p {
   font-size: 15px;
@@ -1276,10 +1294,11 @@ body::after {
   gap: 20px;
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
-  font-family: var(--serif);
   font-size: clamp(19px, 1.7vw, 24px);
   line-height: 1.25;
   transition: padding-left 0.5s var(--ease);
+  font-weight: 500;
+  letter-spacing: -0.022em;
 }
 .spec-list li:hover {
   padding-left: 12px;
@@ -1330,10 +1349,10 @@ body::after {
   height: 20px;
 }
 .tech h3 {
-  font-family: var(--serif);
-  font-weight: 450;
-  font-size: 21px;
+  font-weight: 600;
+  font-size: 19px;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 .tech p {
   font-size: 14.5px;
@@ -1388,16 +1407,16 @@ body::after {
   box-shadow: 0 0 0 5px var(--sand);
 }
 .step-n {
-  font-family: var(--serif);
   font-size: clamp(52px, 5.4vw, 84px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 .step h3 {
-  font-family: var(--serif);
-  font-weight: 450;
-  font-size: 25px;
+  font-weight: 600;
+  font-size: 23px;
   line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 .step p {
   font-size: 15.5px;
@@ -1465,9 +1484,10 @@ body::after {
   padding: clamp(22px, 2.6vw, 34px);
   border-radius: 26px 26px 26px 6px;
   background: var(--paper-2);
-  font-family: var(--serif);
   font-size: clamp(19px, 1.6vw, 23px);
   line-height: 1.5;
+  font-weight: 450;
+  letter-spacing: -0.015em;
 }
 .caret {
   display: inline-block;
@@ -1539,22 +1559,23 @@ body::after {
   width: fit-content;
   max-width: 100%;
   padding: 4px 0;
-  font-family: var(--serif);
   font-size: clamp(22px, 2.1vw, 32px);
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.022em;
   overflow-wrap: anywhere;
   background: linear-gradient(var(--ember), var(--ember)) 0 100% / 0 1.5px no-repeat;
   transition: background-size 0.45s var(--ease);
+  font-weight: 500;
 }
 .big-link:hover {
   background-size: 100% 1.5px;
 }
 .leader-line {
-  font-family: var(--serif);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.3;
   margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .leader-line small {
   display: block;
@@ -1613,10 +1634,10 @@ body::after {
   color: var(--ember);
 }
 .office h3 {
-  font-family: var(--serif);
-  font-weight: 450;
-  font-size: 25px;
+  font-weight: 600;
+  font-size: 23px;
   line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 .office p {
   font-size: 14.5px;
@@ -1652,13 +1673,13 @@ body::after {
 }
 .foot-tag {
   max-width: 15ch;
-  font-family: var(--serif);
   font-size: clamp(32px, 4.2vw, 62px);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 .foot-tag em {
-  font-weight: 400;
+  font-style: normal;
   color: var(--saffron);
 }
 .foot-grid {
@@ -1692,9 +1713,9 @@ body::after {
 }
 .foot-brand b {
   display: block;
-  font-family: var(--serif);
-  font-weight: 450;
-  font-size: 24px;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
 }
 .foot-brand span {
   font-size: 12px;
@@ -1716,16 +1737,16 @@ body::after {
   padding: 6px 0;
 }
 .foot-word {
-  font-family: var(--serif);
-  font-size: clamp(64px, 17.5vw, 270px);
+  font-size: clamp(48px, 16.4vw, 270px);
   line-height: 0.78;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
   white-space: nowrap;
   text-align: center;
   color: transparent;
   -webkit-text-stroke: 1px rgba(244, 238, 227, 0.22);
   transform: translateY(16%);
   user-select: none;
+  font-weight: 600;
 }
 @media (max-width: 900px) {
   .foot-grid {
@@ -1838,9 +1859,10 @@ body::after {
   object-fit: contain;
 }
 .cust-name {
-  font-family: var(--serif);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 @media (max-width: 1020px) {
   .cust-grid {
@@ -1880,11 +1902,10 @@ body::after {
   background: var(--saffron);
 }
 .tieup-text {
-  font-family: var(--serif);
   font-size: clamp(20px, 1.9vw, 27px);
-  font-weight: 380;
+  font-weight: 400;
   line-height: 1.42;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .tieup-img {
   border-radius: 20px;

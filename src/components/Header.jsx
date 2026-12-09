@@ -46,11 +46,11 @@ export default function Header() {
     <>
       <header className={cls}>
         <div className="wrap hdr-in">
-          <a className="brand" href="#top" aria-label="SMN Pheonix — back to top" onClick={() => setOpen(false)}>
+          <a className="brand" href="#top" aria-label="SMN Pheonix Talent Sourcing LLP — back to top" onClick={() => setOpen(false)}>
             <img src={logo} alt="" width="52" height="52" />
             <span>
-              <b>SMN Pheonix</b>
-              <small>Talent Sourcing LLP</small>
+              <b>SMN Pheonix Talent</b>
+              <small>Sourcing LLP</small>
             </span>
           </a>
           <nav className="nav" aria-label="Primary">

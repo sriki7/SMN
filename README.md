@@ -6,8 +6,8 @@ Marketing website for SMN Pheonix Talent Sourcing LLP, an HR and workforce solut
 company with offices in Kalaburagi and Bengaluru, Karnataka.
 
 Built with **React 19 + Vite**. Hand-written CSS in `src/index.css` (no CSS framework),
-`framer-motion` for scroll and entrance animation, `lenis` for smooth scrolling, and
-self-hosted fonts (Newsreader for headings, Instrument Sans for text).
+`framer-motion` for scroll and entrance animation, `lenis` for smooth scrolling, and one
+self-hosted typeface for the whole site (Instrument Sans): only size and weight vary.
 
 ## Getting started
 
