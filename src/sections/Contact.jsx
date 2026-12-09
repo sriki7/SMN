@@ -1,6 +1,7 @@
 import { company } from '../data/content.js'
 import { Lines, Reveal } from '../components/Fx.jsx'
 import Icon from '../components/Icon.jsx'
+import Socials from '../components/Socials.jsx'
 
 const tel = (p) => `tel:${p.replace(/\s/g, '')}`
 const mapsLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
@@ -50,7 +51,12 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <div className="offices">
+        <Reveal className="contact-social">
+          <span className="label">Follow us</span>
+          <Socials />
+        </Reveal>
+
+        <div className={`offices offices-${company.offices.length}`}>
           {company.offices.map((o, i) => (
             <Reveal as="article" key={o.key} className="office" delay={i * 0.1}>
               <div className="office-map">

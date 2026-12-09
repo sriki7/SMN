@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { MotionConfig } from 'framer-motion'
-import logoWhite from './assets/logo-mark-white.png'
+import phoenix from './assets/logo-phoenix.png'
 import { setLenis } from './lib/smooth.js'
 import { ScrollProgress } from './components/Fx.jsx'
 import Header from './components/Header.jsx'
@@ -9,6 +9,7 @@ import Footer from './components/Footer.jsx'
 import Ticker from './components/Ticker.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
+import Customers from './sections/Customers.jsx'
 import Services from './sections/Services.jsx'
 import Industries from './sections/Industries.jsx'
 import Verticals from './sections/Verticals.jsx'
@@ -23,6 +24,7 @@ const TICKER = [
   'Outsourcing',
   'HR Consulting',
   'Training & Development',
+  'Security Services',
   'Payroll & Compliance',
   'Executive Search',
   'Campus Recruitment',
@@ -68,8 +70,9 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Ticker items={TICKER} mark={logoWhite} />
+        <Ticker items={TICKER} mark={phoenix} />
         <About />
+        <Customers />
         <Services />
         <Industries />
         <Verticals />

@@ -3,17 +3,17 @@
    no glow, no stock imagery — so no card ever repeats another. */
 
 const C = {
-  ink: '#14212B',
-  navy: '#0F2F45',
-  navy2: '#173E58',
-  steel: '#4E6A7B',
-  steelL: '#8FA6B4',
-  paper: '#F4EEE3',
-  sand: '#E6D9C4',
-  flame: '#E0662F',
-  ember: '#C4471F',
-  saffron: '#E2A13B',
-  cream: '#FFF8F0',
+  ink: '#071B3F',
+  navy: '#011E4D',
+  navy2: '#0B2D6B',
+  steel: '#3F6297',
+  steelL: '#8FAFD6',
+  paper: '#F4F9FD',
+  sand: '#CCE0F2',
+  flame: '#E0762B',
+  ember: '#A8480B',
+  saffron: '#E2A527',
+  cream: '#FFFFFF',
 }
 
 /* ── geometry helpers ── */

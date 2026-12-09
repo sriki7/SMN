@@ -1,7 +1,8 @@
-import logoWhite from '../assets/logo-mark-white.png'
+import logo from '../assets/logo-emblem.png'
 import { company } from '../data/content.js'
 import { NAV } from '../data/nav.js'
 import Icon from './Icon.jsx'
+import Socials from './Socials.jsx'
 
 const tel = (p) => `tel:${p.replace(/\s/g, '')}`
 
@@ -20,9 +21,10 @@ export default function Footer() {
 
         <div className="foot-grid">
           <div className="foot-brand">
-            <img src={logoWhite} alt="SMN Phoenix logo" width="52" height="42" />
-            <b>SMN Phoenix</b>
+            <img src={logo} alt="SMN Pheonix Talent Sourcing LLP logo" width="84" height="84" />
+            <b>SMN Pheonix</b>
             <span>Talent Sourcing LLP</span>
+            <Socials />
           </div>
           <div>
             <h4>Explore</h4>
@@ -59,7 +61,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="foot-word" aria-hidden="true">
-        SMN Phoenix
+        SMN Pheonix
       </div>
     </footer>
   )

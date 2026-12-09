@@ -1,8 +1,8 @@
-// ─── SMN Phoenix Talent Sourcing LLP — all site content in one place ───
+// ─── SMN Pheonix Talent Sourcing LLP — all site content in one place ───
 // Source: company brochure + profile documents. Edit here to update the site.
 
 export const company = {
-  name: 'SMN Phoenix Talent Sourcing LLP',
+  name: 'SMN Pheonix Talent Sourcing LLP',
   tagline: 'Building People… Empowering Businesses',
   subTagline: 'Your Strategic HR Partner for End-to-End Workforce Solutions across India',
   llp: 'ACP-4314',
@@ -11,13 +11,6 @@ export const company = {
   email: 'connect@smnpheonixtalent.com',
   phones: ['+91 94825 77702', '+91 97400 77707'],
   offices: [
-    {
-      key: 'registered',
-      name: 'Registered Office',
-      city: 'Afzalpur, Kalaburagi',
-      address: '# 1/37, Havalaga, Afzalpur, Kalaburagi, Karnataka – 585 301',
-      mapsQuery: '1/37, Havalaga, Afzalpur, Kalaburagi, Karnataka 585301',
-    },
     {
       key: 'branch',
       name: 'Branch Office',
@@ -36,7 +29,14 @@ export const company = {
     },
   ],
   partnersText:
-    'We have strategic partners with experienced civil, electrical, mechanical, and industrial contractors, enabling us to provide comprehensive workforce and project support services across sectors. This allows our clients to benefit from integrated manpower and operational solutions under a single trusted partner.',
+    'We have strategic tie-ups with experienced civil, electrical, mechanical, and industrial contractors, enabling us to provide comprehensive workforce and project support services across sectors. This allows our clients to benefit from integrated manpower and operational solutions under a single trusted partner.',
+  socials: [
+    { key: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/share/1CDWacA4NK/' },
+    { key: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/smnpheonixtalent' },
+    { key: 'whatsapp', label: 'WhatsApp channel', url: 'https://whatsapp.com/channel/0029Vb9aFPr8vd1HfIOkwZ0p' },
+    { key: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/smn-pheonix-talent-sourcing' },
+    { key: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@SMNPheonixTalent' },
+  ],
   leadership: [
     { name: 'Shrishail M Natikar', role: 'Managing Director' },
     { name: 'Shivakumar M Natikar', role: 'Promoter' },
@@ -84,6 +84,23 @@ export const services = [
     title: 'Training & Development',
     text: 'Soft skills, leadership, sales, customer service, communication, behavioural training, corporate etiquette and team building.',
   },
+  {
+    num: '06',
+    icon: 'shield',
+    title: 'Security Services',
+    text: 'Trained and disciplined security personnel for industries, factories, offices and commercial establishments.',
+    points: ['Security Guards', 'Security Officers', 'CCTV Operators', 'Shift In-Charges', 'Supervisors', 'Gate Guards', 'Patrolling Guards'],
+    note: 'Services are provided in accordance with applicable statutory and safety requirements.',
+  },
+]
+
+/** Customers named by the company, with the logos they supplied. */
+export const customers = [
+  { key: 'renuka', name: 'Shree Renuka Sugars' },
+  { key: 'globe', name: 'Globe Civil Projects Ltd.' },
+  { key: 'bilagi', name: 'Bilagi Sugar Mill Limited' },
+  { key: 'balaji', name: 'Balaji Sugars' },
+  { key: 'kpr', name: 'KPR Mill Limited' },
 ]
 
 export const spectrum = [
@@ -159,15 +176,15 @@ export const techStack = [
 
 export const guide = {
   name: 'Asha',
-  role: 'Virtual Hiring Guide · SMN Phoenix',
+  role: 'Virtual Hiring Guide · SMN Pheonix',
   greeting:
-    "Namaste! I'm Asha, your virtual hiring guide at SMN Phoenix. Ask me anything — or tap a question below and I'll walk you through how we build teams.",
+    "Namaste! I'm Asha, your virtual hiring guide at SMN Pheonix. Ask me anything — or tap a question below and I'll walk you through how we build teams.",
   questions: [
     {
       id: 'what',
-      q: 'What does SMN Phoenix do?',
+      q: 'What does SMN Pheonix do?',
       gesture: 'wave',
-      a: "We're a full-spectrum HR partner — permanent & contract staffing, outsourcing, payroll, compliance, HR consulting and training. Whether you need one leader or a thousand deployed workers, we handle the complete employee lifecycle.",
+      a: "We're a full-spectrum HR partner — permanent & contract staffing, outsourcing, security services, payroll, compliance, HR consulting and training. Whether you need one leader or a thousand deployed workers, we handle the complete employee lifecycle.",
     },
     {
       id: 'industries',
@@ -176,7 +193,7 @@ export const guide = {
     },
     {
       id: 'why',
-      q: 'Why choose SMN Phoenix?',
+      q: 'Why choose SMN Pheonix?',
       a: "Technology from Day 1 — ATS-driven pipelines, AI resume screening, HRMS & payroll software, biometric attendance and analytics dashboards — plus full statutory compliance (PF, ESI, PT, CLRA, POSH) and leadership with deep healthcare, diagnostics and industrial expertise.",
     },
     {
@@ -188,7 +205,7 @@ export const guide = {
 }
 
 export const aboutText =
-  "SMN Phoenix Talent Sourcing LLP is a full-spectrum HR partner — from one CXO hire to a thousand deployed workers. We connect the right talent with the right opportunities, with speed, precision and full statutory compliance. Let's build your team, together!"
+  "SMN Pheonix Talent Sourcing LLP is a full-spectrum HR partner — from one CXO hire to a thousand deployed workers. We connect the right talent with the right opportunities, with speed, precision and full statutory compliance. Let's build your team, together!"
 
 export const verticalCards = [
   {

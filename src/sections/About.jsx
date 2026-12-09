@@ -1,3 +1,4 @@
+import hrNetwork from '../assets/hr-network.webp'
 import team from '../assets/team.webp'
 import { company, aboutText } from '../data/content.js'
 import { Lines, Reveal, ScrollText } from '../components/Fx.jsx'
@@ -15,12 +16,12 @@ export default function About() {
             <img src={team} alt="Young professionals smiling at their laptops in an office" loading="lazy" decoding="async" />
           </Reveal>
           <Reveal className="about-inset-wrap" delay={0.15} y={40}>
-            <Figure className="about-inset" who="man" crop="bust" tone="steel" shape="circle" shapeTone="sand" alt="SMN Phoenix consultant" />
+            <Figure className="about-inset" who="man" crop="bust" tone="steel" shape="circle" shapeTone="sand" alt="SMN Pheonix consultant" />
           </Reveal>
         </div>
 
         <div className="about-copy">
-          <p className="eyebrow">About SMN Phoenix</p>
+          <p className="eyebrow">About SMN Pheonix</p>
           <Lines
             id="about-title"
             className="h2"
@@ -48,16 +49,19 @@ export default function About() {
               </div>
             ))}
           </Reveal>
-          <Reveal as="aside" className="partner" aria-label="Strategic partner network">
-            <span className="partner-ic">
-              <Icon name="building" />
-            </span>
-            <div>
-              <p className="eyebrow">Strategic partner network</p>
-              <p>{company.partnersText}</p>
-            </div>
-          </Reveal>
         </div>
+      </div>
+
+      <div className="wrap">
+        <Reveal as="aside" className="tieup" aria-label="Strategic tie-ups">
+          <div className="tieup-copy">
+            <p className="eyebrow">Strategic tie-ups</p>
+            <p className="tieup-text">{company.partnersText}</p>
+          </div>
+          <div className="tieup-img">
+            <img src={hrNetwork} alt="A hand holding a digital human-resources network" loading="lazy" decoding="async" />
+          </div>
+        </Reveal>
       </div>
     </section>
   )

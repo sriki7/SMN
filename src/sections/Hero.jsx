@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import consultant from '../assets/consultant.webp'
-import logoWhite from '../assets/logo-mark-white.png'
+import phoenix from '../assets/logo-phoenix.png'
 import { company, services, verticals, industries } from '../data/content.js'
 import { EASE } from '../lib/motion.js'
 import { Lines, Counter, Magnet } from '../components/Fx.jsx'
@@ -77,7 +77,7 @@ export default function Hero() {
             <motion.img
               className="hv-person"
               src={consultant}
-              alt="SMN Phoenix hiring consultant holding a folder"
+              alt="SMN Pheonix hiring consultant holding a folder"
               width="434"
               height="1238"
               fetchPriority="high"
@@ -93,7 +93,7 @@ export default function Hero() {
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             transition={{ duration: 1.1, ease: EASE, delay: 1.1 }}
           >
-            <Badge className="hv-badge" logo={logoWhite} text="SMN PHOENIX · TALENT SOURCING LLP · BUILDING PEOPLE · " />
+            <Badge className="hv-badge" logo={phoenix} text="SMN PHEONIX · TALENT SOURCING LLP · BUILDING PEOPLE · " />
           </motion.div>
           <motion.p className="hv-note" {...rise(1.3)}>
             <span className="dot" aria-hidden="true" />

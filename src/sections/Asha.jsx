@@ -67,7 +67,7 @@ export default function Asha() {
             tone="sand"
             shape="sun"
             shapeTone="flame"
-            alt="Asha, SMN Phoenix virtual hiring guide"
+            alt="Asha, SMN Pheonix virtual hiring guide"
           />
         </Reveal>
         <div className="asha-panel">

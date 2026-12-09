@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import logoNavy from '../assets/logo-mark-navy.png'
-import logoWhite from '../assets/logo-mark-white.png'
+import logo from '../assets/logo-emblem.png'
 import { company } from '../data/content.js'
 import { NAV } from '../data/nav.js'
 import { getLenis } from '../lib/smooth.js'
 import Icon from './Icon.jsx'
+import Socials from './Socials.jsx'
 
 const tel = (p) => `tel:${p.replace(/\s/g, '')}`
 
@@ -46,11 +46,10 @@ export default function Header() {
     <>
       <header className={cls}>
         <div className="wrap hdr-in">
-          <a className="brand" href="#top" aria-label="SMN Phoenix — back to top" onClick={() => setOpen(false)}>
-            <img className="brand-dark" src={logoNavy} alt="" width="40" height="32" />
-            <img className="brand-light" src={logoWhite} alt="" width="40" height="32" />
+          <a className="brand" href="#top" aria-label="SMN Pheonix — back to top" onClick={() => setOpen(false)}>
+            <img src={logo} alt="" width="52" height="52" />
             <span>
-              <b>SMN Phoenix</b>
+              <b>SMN Pheonix</b>
               <small>Talent Sourcing LLP</small>
             </span>
           </a>
@@ -96,6 +95,7 @@ export default function Header() {
             </a>
           ))}
           <a href={`mailto:${company.email}`}>{company.email}</a>
+          <Socials />
         </div>
       </div>
     </>
